@@ -3,7 +3,11 @@ package com.aviation.flightapp.flight;
 import java.time.LocalDateTime;
 
 import com.aviation.flightapp.airport.Airport;
+import com.aviation.flightapp.cargoflight.CargoFlight;
+import com.aviation.flightapp.passengerflight.PassengerFlight;
 import com.aviation.flightapp.pilot.Pilot;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,6 +18,11 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type", visible = true)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = PassengerFlight.class, name = "passenger"),
+        @JsonSubTypes.Type(value = CargoFlight.class, name = "cargo")
+})
 public abstract class Flight {
     private Long id;
     private String flightNumber;

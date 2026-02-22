@@ -1,5 +1,7 @@
 package com.aviation.flightapp.flight;
 
-public interface FlightRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface FlightRepository extends JpaRepository<FlightEntity, Long>{
     
 }
