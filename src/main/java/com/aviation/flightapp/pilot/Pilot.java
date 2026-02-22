@@ -12,5 +12,5 @@ import lombok.Setter;
 public class Pilot {
     private Long id;
     private String name;  
-    private int experienceYears;
+    private Integer experienceYears;
 }

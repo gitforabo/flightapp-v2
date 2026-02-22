@@ -18,10 +18,10 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "type", visible = true)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "flight_type", visible = true)
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = PassengerFlight.class, name = "passenger"),
-        @JsonSubTypes.Type(value = CargoFlight.class, name = "cargo")
+        @JsonSubTypes.Type(value = PassengerFlight.class, name = "PASSENGER"),
+        @JsonSubTypes.Type(value = CargoFlight.class, name = "CARGO")
 })
 public abstract class Flight {
     private Long id;

@@ -9,7 +9,7 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @RestController
-@RequestMapping("/flights")
+@RequestMapping("/api/flights")
 @AllArgsConstructor
 public class FlightController {
 

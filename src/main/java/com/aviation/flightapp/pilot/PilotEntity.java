@@ -36,7 +36,7 @@ public class PilotEntity {
 
     @Min(value = 0, message = "Опыт не может быть отрицательным") 
     @Column(name = "experience_years", nullable = false)
-    private int experienceYears;
+    private Integer experienceYears;
 
     // СВЯЗЬ: Один пилот — много рейсов
     // mappedBy = "pilot" означает, что в классе Flight должно быть поле "pilot"
