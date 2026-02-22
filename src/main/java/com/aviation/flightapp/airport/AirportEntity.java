@@ -29,6 +29,7 @@ public class AirportEntity {
     private String name; 
     private String city; 
 
-    @OneToMany(mappedBy = "departureAirport")
+    // Обратная связь: список рейсов, вылетающих отсюда
+    @OneToMany(mappedBy = "departureAirport") // указывает на поле departureAirport в классе FlightEntity
     private List<FlightEntity> departingFlights;
 }
