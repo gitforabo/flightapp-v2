@@ -68,5 +68,5 @@ public abstract class FlightEntity {
     @JoinColumn(name = "pilot_id") // В таблице flights появится колонка pilot_id
     private PilotEntity pilot;
 
-    protected abstract int calculatePriority();
+    //protected abstract int calculatePriority();
 }

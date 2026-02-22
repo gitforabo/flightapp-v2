@@ -18,9 +18,9 @@ import lombok.Setter;
 public class CargoFlightEntity extends FlightEntity{
     private double cargoWeight;
 
-    @Override
-    protected int calculatePriority() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'calculatePriority'");
-    }
+    // @Override
+    // protected int calculatePriority() {
+    //     // TODO Auto-generated method stub
+    //     throw new UnsupportedOperationException("Unimplemented method 'calculatePriority'");
+    // }
 }
