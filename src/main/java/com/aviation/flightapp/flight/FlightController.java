@@ -50,6 +50,7 @@ public class FlightController {
         @RequestParam(name = "arrivalCity", required = false) String arrivalCity,
         @RequestParam(name = "delay", required = false) Integer delay
     ) {
+        // Упаковываем параметры в объект-фильтр (Record SearchFilter)
         var filter = new SearchFilter(flightNumber, arrivalCity, delay);
         return flightService.searchAllByFilter(filter);
     }

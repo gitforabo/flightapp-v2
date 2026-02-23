@@ -8,6 +8,12 @@ import org.springframework.data.repository.query.Param;
 
 public interface FlightRepository extends JpaRepository<FlightEntity, Long>{
     
+    // JPQL запрос, который умеет игнорировать пустые фильтры
+    /* Логика (:param IS NULL OR field = :param):
+       - Если клиент не прислал flightNumber, то ":flightNumber IS NULL" станет true.
+       - По правилам логики (true OR что-угодно) всегда дает true.
+       - Значит, это условие не будет фильтровать записи, и поиск вернет всё.
+    */
     @Query("""
         SELECT r from FlightEntity r
              LEFT JOIN FETCH r.departureAirport

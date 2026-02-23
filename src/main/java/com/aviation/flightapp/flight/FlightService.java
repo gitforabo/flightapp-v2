@@ -20,12 +20,16 @@ public class FlightService {
     }
 
     public List<Flight> searchAllByFilter(SearchFilter filter) {
+        // 1 Получаем из репозитории FlightEntity объекты
         List<FlightEntity> allFlightEntities = flightRepository.searchByFilter(
-            filter.flightNumber(), 
-            filter.arrivalCity(), 
+            filter.flightNumber(), // поли объекта Record
+            filter.arrivalCity(),
             filter.delay());
         
-        return allFlightEntities.stream().map(flightMapper::toDto).toList();
+        // 2 Превращаем список Entity в список DTO
+        return allFlightEntities.stream()
+            .map(flightMapper::toDto) // Для каждого элемента вызываем маппер
+            .toList(); // Собираем результат в List
     }
 
     // Пример бизнес-логики: найти рейсы с высоким приоритетом
